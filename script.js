@@ -1,4 +1,5 @@
 const NEIS_BASE = "https://open.neis.go.kr/hub";
+const NEIS_API_KEY = "3acd5d03f2514b95bcdc5048aec33d19";
 
 const MEAL_TYPES = {
   "1": { name: "조식", emoji: "🌅", cssClass: "" },
@@ -15,7 +16,6 @@ const schoolNameEl = $("#schoolName");
 const mealContainer = $("#mealContainer");
 const settingsModal = $("#settingsModal");
 const settingsForm = $("#settingsForm");
-const apiKeyInput = $("#apiKey");
 const schoolSearchInput = $("#schoolSearch");
 const searchResults = $("#searchResults");
 const selectedSchoolBox = $("#selectedSchool");
@@ -124,9 +124,8 @@ function renderMeals(meals) {
 }
 
 async function fetchNeis(endpoint, params) {
-  const settings = loadSettings();
   const query = new URLSearchParams({
-    KEY: settings.apiKey,
+    KEY: NEIS_API_KEY,
     Type: "json",
     pIndex: "1",
     pSize: "100",
@@ -174,7 +173,6 @@ async function fetchTodayMeals(officeCode, schoolCode) {
 
 function openSettings() {
   const settings = loadSettings();
-  apiKeyInput.value = settings.apiKey || "";
   schoolSearchInput.value = "";
   searchResults.hidden = true;
   searchResults.innerHTML = "";
@@ -194,16 +192,6 @@ function openSettings() {
 async function handleSchoolSearch() {
   const keyword = schoolSearchInput.value.trim();
   if (!keyword) return;
-
-  const settings = loadSettings();
-  if (!settings.apiKey && !apiKeyInput.value.trim()) {
-    alert("먼저 API 키를 입력해 주세요.");
-    return;
-  }
-
-  if (apiKeyInput.value.trim()) {
-    saveSettings({ ...settings, apiKey: apiKeyInput.value.trim() });
-  }
 
   searchResults.hidden = false;
   searchResults.innerHTML = `<button type="button" disabled>검색 중...</button>`;
@@ -251,12 +239,12 @@ async function init() {
 
   const settings = loadSettings();
 
-  if (!settings.apiKey || !settings.school) {
+  if (!settings.school) {
     schoolNameEl.textContent = "학교를 설정해 주세요";
     showState(
       "⚙️",
       "설정이 필요해요",
-      "나이스 Open API 키와 학교를 설정하면 오늘의 급식을 확인할 수 있어요.",
+      "학교를 설정하면 오늘의 급식을 확인할 수 있어요.",
       "설정하기",
       openSettings
     );
@@ -297,17 +285,12 @@ $("#cancelBtn").addEventListener("click", () => settingsModal.close());
 settingsForm.addEventListener("submit", (e) => {
   e.preventDefault();
 
-  const apiKey = apiKeyInput.value.trim();
-  if (!apiKey) {
-    alert("API 키를 입력해 주세요.");
-    return;
-  }
   if (!pendingSchool) {
     alert("학교를 검색해서 선택해 주세요.");
     return;
   }
 
-  saveSettings({ apiKey, school: pendingSchool });
+  saveSettings({ school: pendingSchool });
   settingsModal.close();
   init();
 });

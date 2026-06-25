@@ -93,6 +93,7 @@ body {
   gap: 16px;
 }
 
+
 .loading {
   display: flex;
   flex-direction: column;
@@ -129,6 +130,8 @@ body {
 .meal-card:nth-child(3) { animation-delay: 0.15s; }
 
 @keyframes fadeUp {
+
+  
   from {
     opacity: 0;
     transform: translateY(12px);
