@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>오늘의 급식</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-top">
+        <h1 class="logo">🍱 오늘의 급식</h1>
+        <button type="button" class="btn-icon" id="settingsBtn" aria-label="설정">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="3"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+      </div>
+      <p class="date" id="todayDate"></p>
+      <p class="school-name" id="schoolName">학교를 설정해 주세요</p>
+    </header>
+
+    <main class="main" id="mealContainer">
+      <div class="loading" id="loading">
+        <div class="spinner"></div>
+        <p>급식 정보를 불러오는 중...</p>
+      </div>
+    </main>
+  </div>
+
+  <!-- 설정 모달 -->
+  <dialog class="modal" id="settingsModal">
+    <form method="dialog" class="modal-content" id="settingsForm">
+      <h2>설정</h2>
+
+      <label class="field">
+        <span>나이스 API 키</span>
+        <input type="text" id="apiKey" placeholder="open.neis.go.kr에서 발급" autocomplete="off">
+        <small>
+          <a href="https://open.neis.go.kr/portal/guide/apiKeyPage.do" target="_blank" rel="noopener">API 키 발급 받기</a>
+        </small>
+      </label>
+
+      <label class="field">
+        <span>학교 검색</span>
+        <div class="search-row">
+          <input type="text" id="schoolSearch" placeholder="학교명 입력 (예: 서울고등학교)">
+          <button type="button" class="btn-secondary" id="searchBtn">검색</button>
+        </div>
+      </label>
+
+      <div class="search-results" id="searchResults" hidden></div>
+
+      <div class="selected-school" id="selectedSchool" hidden>
+        <span class="label">선택된 학교</span>
+        <p id="selectedSchoolName"></p>
+      </div>
+
+      <div class="modal-actions">
+        <button type="button" class="btn-ghost" id="cancelBtn">취소</button>
+        <button type="submit" class="btn-primary">저장</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="script.js"></script>
+</body>
+</html>
